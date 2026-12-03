@@ -1,0 +1,58 @@
+{
+  "id": "websites",
+  "version": "1.0.0",
+  "name": "Websites",
+  "icon": "</>",
+  "order": 140,
+  "description": "Start and stop Apache and MySQL from XAMPP, check local sites, back up databases and group PHP errors.",
+  "needs": "XAMPP for the Apache and MySQL buttons. It is found automatically.",
+  "workspace": {
+    "label": "LOCAL SITES & SERVICES",
+    "description": "Manage local websites, Apache, MySQL and their logs.",
+    "sections": [
+      {
+        "id": "services",
+        "label": "Services",
+        "description": "Start, stop and open Apache, MySQL and local services.",
+        "icon": "SV"
+      },
+      {
+        "id": "sites",
+        "label": "Sites",
+        "description": "Every local site address, checked every 5 minutes.",
+        "icon": "ST"
+      },
+      {
+        "id": "backups",
+        "label": "Backups",
+        "description": "MySQL database backups and where website backups live.",
+        "icon": "BK"
+      },
+      {
+        "id": "php-errors",
+        "label": "PHP errors",
+        "description": "Repeated PHP errors from the site logs, grouped with counts.",
+        "icon": "PH"
+      }
+    ]
+  },
+  "detect": [
+    "?:/xampp/apache/bin/httpd.exe"
+  ],
+  "settings": [
+    {
+      "key": "xampp",
+      "label": "XAMPP folder",
+      "hint": "Leave empty to find it automatically."
+    }
+  ],
+  "scripts": [
+    "websites-tools.js"
+  ],
+  "styles": [
+    "websites-tools.css"
+  ],
+  "data": [
+    "site-health.json"
+  ]
+}

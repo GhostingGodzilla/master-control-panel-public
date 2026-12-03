@@ -1,0 +1,32 @@
+{
+  "id": "anime",
+  "version": "1.0.0",
+  "name": "Anime",
+  "icon": "AN",
+  "order": 20,
+  "quick": "Crunchyroll to MyAnimeList",
+  "description": "Copies your Crunchyroll watch history to your MyAnimeList list. You review every change before it is sent.",
+  "needs": "A free MyAnimeList API client ID and your own sign-in. Setup steps are on its page.",
+  "pages": [
+    {
+      "path": "/anime",
+      "title": "Anime"
+    }
+  ],
+  "scripts": [
+    "anime.js"
+  ],
+  "styles": [
+    "anime.css"
+  ],
+  "data": [
+    "anime-sync.json"
+  ],
+  "settings": [
+    {
+      "key": "malUser",
+      "label": "MyAnimeList user name",
+      "hint": "Optional. When set, only this account can be connected."
+    }
+  ]
+}

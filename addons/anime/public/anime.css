@@ -1,0 +1,42 @@
+.anime-overview{border-left:3px solid var(--accent,#70c1a5)}
+.anime-verdict{display:block;font-size:1.25rem}
+.anime-counts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1rem;font-size:.9rem}
+.anime-flow{color:var(--muted,#a2adbd);padding:.4rem 0;overflow-wrap:anywhere}
+.anime-accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.anime-accounts>.pc-card{margin:0;min-width:0}
+.anime-account-status{font-weight:650}
+.anime-setup{margin:1rem 0}
+.anime-setup summary,.anime-match-editor summary{cursor:pointer;font-weight:600}
+.anime-setup ol{padding-left:1.4rem;line-height:1.7}
+.anime-setup li+li{margin-top:.5rem}
+.anime-form{display:grid;gap:1rem;margin:1rem 0}
+.anime-field{display:grid;gap:.4rem;min-width:0;font-size:.9rem}
+.anime-field input{width:100%;min-width:0}
+.anime-field small{line-height:1.5}
+.anime-form>button{justify-self:start}
+.anime-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.9rem}
+.anime-controls .check{flex:1 1 260px}
+.anime-controls select{max-width:100%}
+.anime-seasons{display:grid;gap:1rem}
+.anime-season{border-top:1px solid var(--line);padding-top:1.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:1rem}
+.anime-season h3{margin:0 0 .4rem;font-size:1rem}
+.anime-season p{overflow-wrap:anywhere}
+.anime-pending{color:var(--muted,#a2adbd);font-size:.9rem}
+.anime-match{margin-bottom:.3rem}
+.anime-match-editor>*+*{margin-top:.8rem}
+.anime-search{display:flex;gap:.5rem}
+.anime-search input{width:100%;min-width:0}
+.anime-search button{flex-shrink:0}
+.anime-result{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.75rem 0;border-top:1px solid var(--line)}
+.anime-result>div{min-width:0;overflow-wrap:anywhere}
+.anime-result small{display:block;margin-top:.3rem}
+.anime-result button{flex-shrink:0}
+.anime-episode-numbers{font-size:.85rem;max-height:8rem;overflow:auto}
+.anime-recent{padding-left:1.2rem;font-size:.9rem;line-height:1.7}
+.anime-recent li+li{margin-top:.35rem}
+.anime-notice{padding:1rem;border:1px solid var(--warn,#b28a4e);border-radius:.5rem;overflow-wrap:anywhere}
+.anime-about{margin-top:1rem;line-height:1.7}
+.anime-preview{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.anime-preview summary{font-weight:600;cursor:pointer}
+.anime-preview li small{display:block;margin-top:.2rem}
+@media(max-width:850px){.anime-accounts,.anime-season{grid-template-columns:1fr}.anime-result{align-items:flex-start;flex-wrap:wrap}}

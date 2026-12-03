@@ -1,0 +1,76 @@
+{
+  "id": "video",
+  "version": "1.0.0",
+  "name": "Video Manager",
+  "icon": "VID",
+  "order": 220,
+  "description": "Watches a folder for finished videos, then makes subtitles, cuts, Shorts and thumbnails on this PC. Uploads to YouTube only after a dry run and your approval.",
+  "needs": "FFmpeg. Subtitles and some tools also need Python. Its settings page checks what you have.",
+  "pages": [
+    {
+      "path": "/video",
+      "title": "Video Manager",
+      "tab": "Dashboard"
+    },
+    {
+      "path": "/video/editor",
+      "title": "Video editor"
+    },
+    {
+      "path": "/video/uploader",
+      "title": "YouTube uploader"
+    },
+    {
+      "path": "/video/highlights",
+      "title": "Gaming highlights"
+    },
+    {
+      "path": "/video/shorts",
+      "title": "YouTube Shorts"
+    },
+    {
+      "path": "/video/thumbnails",
+      "title": "Thumbnails"
+    },
+    {
+      "path": "/video/meetings",
+      "title": "Meeting summaries"
+    },
+    {
+      "path": "/video/history",
+      "title": "Upload history"
+    },
+    {
+      "path": "/video/models",
+      "title": "AI models"
+    },
+    {
+      "path": "/video/settings",
+      "title": "Video settings"
+    }
+  ],
+  "settings": [
+    {
+      "key": "watchFolder",
+      "label": "Folder to watch",
+      "hint": "Put finished videos here. They are never changed.",
+      "default": "%USERPROFILE%/Videos/To upload"
+    },
+    {
+      "key": "outputFolder",
+      "label": "Folder for results",
+      "hint": "Must not be inside the watched folder.",
+      "default": "%USERPROFILE%/Videos/Video Manager output"
+    }
+  ],
+  "scripts": [
+    "video-manager.js",
+    "video.js"
+  ],
+  "styles": [
+    "video-manager.css"
+  ],
+  "data": [
+    "video-manager.json"
+  ]
+}

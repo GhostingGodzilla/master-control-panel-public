@@ -1,0 +1,64 @@
+{
+  "id": "counter-strike",
+  "version": "1.0.0",
+  "name": "Counter-Strike",
+  "icon": "CS",
+  "order": 130,
+  "description": "Saved servers with one-click connect, match nights, a match log and config comparison.",
+  "workspace": {
+    "label": "MATCH NIGHTS & PROJECTS",
+    "description": "Manage your match nights, servers and Counter-Strike projects.",
+    "sections": [
+      {
+        "id": "services",
+        "label": "Services",
+        "description": "Start, stop and open the services in this workspace.",
+        "icon": "SV"
+      },
+      {
+        "id": "servers",
+        "label": "Servers",
+        "description": "Saved server addresses with one-click connect.",
+        "icon": "CN"
+      },
+      {
+        "id": "matches",
+        "label": "Match nights",
+        "description": "The next match night, the match log and which maps get played.",
+        "icon": "MN"
+      },
+      {
+        "id": "configs",
+        "label": "Configs",
+        "description": "Compare two server configs side by side.",
+        "icon": "CF"
+      },
+      {
+        "id": "alerts",
+        "label": "Alerts",
+        "description": "Whether your match site is up, and recent service failures.",
+        "icon": "!"
+      }
+    ]
+  },
+  "detect": [
+    "?:/Program Files (x86)/Steam/steamapps/common/Counter-Strike Global Offensive",
+    "?:/SteamLibrary/steamapps/common/Counter-Strike Global Offensive"
+  ],
+  "settings": [
+    {
+      "key": "siteUrl",
+      "label": "Match-night website (optional)",
+      "hint": "Adds an Open button to the Match nights page."
+    }
+  ],
+  "scripts": [
+    "counter-strike.js"
+  ],
+  "styles": [
+    "counter-strike.css"
+  ],
+  "data": [
+    "counter-strike.json"
+  ]
+}

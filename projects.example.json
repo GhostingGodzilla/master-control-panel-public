@@ -1,0 +1,60 @@
+{
+  "workspaces": [
+    {
+      "id": "my-projects",
+      "name": "My projects",
+      "short": "MP",
+      "icon": "MP",
+      "label": "PROJECTS",
+      "description": "Things I am working on."
+    }
+  ],
+  "projects": [
+    {
+      "id": "my-site",
+      "workspace": "my-projects",
+      "name": "My site",
+      "path": "my-site",
+      "description": "A Node website.",
+      "urls": [
+        {
+          "name": "Local site",
+          "url": "http://localhost:5000/"
+        }
+      ],
+      "services": [
+        "my-site"
+      ],
+      "logs": [
+        "my-site"
+      ],
+      "docs": [
+        "README.md"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "my-site",
+      "workspace": "my-projects",
+      "name": "My site",
+      "description": "The website on port 5000.",
+      "exe": "node",
+      "args": [
+        "server.js"
+      ],
+      "cwd": "my-site",
+      "port": 5000,
+      "url": "http://localhost:5000/",
+      "stop": "pid",
+      "log": "$data/logs/my-site.log"
+    }
+  ],
+  "logs": [
+    {
+      "id": "my-site",
+      "name": "My site",
+      "path": "$data/logs/my-site.log"
+    }
+  ]
+}

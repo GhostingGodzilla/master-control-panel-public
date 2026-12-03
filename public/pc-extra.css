@@ -1,0 +1,64 @@
+/* My PC → Network and Disk space, and the Turbo game launcher (prefix pcx-). */
+.pcx-toggle { gap: 6px; }
+.pcx-toggle [aria-pressed="true"] { border-color: var(--cyan); background: #142e38; color: var(--text); }
+.pc-card h3 { font-size: 14px; margin: 18px 0 6px; color: var(--muted); }
+
+/* usage bars */
+.pcx-bar { height: 8px; border-radius: 5px; background: var(--panel-2); overflow: hidden; min-width: 60px; }
+.pcx-bar-fill { height: 100%; background: var(--accent); border-radius: 5px; }
+.pcx-bar.pcx-warn .pcx-bar-fill { background: var(--yellow); }
+.pcx-bar.pcx-bad .pcx-bar-fill { background: var(--red); }
+.pcx-bar.pcx-dim .pcx-bar-fill { background: var(--line-2); }
+
+/* drives */
+.pcx-drives { display: grid; gap: 14px; }
+.pcx-drive { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(80px, 2fr) auto; gap: 6px 14px; align-items: center; }
+.pcx-drive-line { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; min-width: 0; }
+.pc-card .pcx-drive button { margin: 0; }
+
+/* big folder finder */
+.pcx-scan-bar { gap: 8px; flex-wrap: wrap; }
+.pcx-path { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 13px; background: var(--input); color: var(--text); border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 10px; min-height: 34px; }
+.pcx-saved { gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.pc-card .pcx-saved button, .pc-card .pcx-scan-bar button { margin: 0; }
+.pcx-browse-head { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; margin: 14px 0 8px; }
+.pcx-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.pc-card .pcx-crumb { margin: 0; padding: 2px 8px; }
+.pcx-folders { display: grid; gap: 4px; }
+.pcx-folder { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(60px, 2fr) 76px auto; gap: 10px; align-items: center; }
+.pc-card .pcx-folder button { margin: 0; }
+.pcx-folder-name { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 100%; }
+.pcx-size { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+.pcx-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pcx-files li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 12.5px; }
+.pcx-files li > span:nth-child(2) { overflow-wrap: anywhere; min-width: 0; }
+.pc-card .pcx-files button { margin: 0; }
+
+/* clean up */
+.pcx-clean { display: grid; gap: 10px; margin: 12px 0; }
+.pcx-clean-item { display: flex; gap: 10px 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel-2); }
+.pcx-clean-item > div:first-child { flex: 1 1 320px; min-width: 0; }
+.pcx-clean-item p { margin: 4px 0 0; }
+.pc-card .pcx-clean-item button { margin: 0; }
+
+/* ports */
+.pcx-ports-bar { gap: 10px 16px; flex-wrap: wrap; margin: 10px 0; }
+.pcx-ports-bar input[type="search"] { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 13px; background: var(--input); color: var(--text); border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 10px; min-height: 34px; }
+.pcx-port-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.pcx-port { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.pcx-port.pcx-local { color: var(--green); border-color: #2c5a45; }
+.pcx-port.pcx-open { color: var(--cyan); border-color: #33507a; }
+.pcx-port.pcx-card { color: var(--muted); }
+.pcx-port.pcx-hit { background: #142e38; border-color: var(--cyan); }
+
+/* Turbo: launch a game */
+.pcx-launch { display: grid; gap: 8px; }
+.pcx-launch-row { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; }
+.pcx-launch-row:first-child { border-top: 0; padding-top: 0; }
+
+@media (max-width: 700px) {
+  .pcx-drive { grid-template-columns: minmax(0, 1fr) auto; }
+  .pcx-drive .pcx-bar { grid-column: 1 / -1; grid-row: 2; }
+  .pcx-folder { grid-template-columns: minmax(0, 1fr) 70px auto; }
+  .pcx-folder .pcx-bar { grid-column: 1 / -1; grid-row: 2; }
+}

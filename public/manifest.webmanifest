@@ -1,0 +1,13 @@
+{
+  "name": "Master Control Panel",
+  "short_name": "Control Panel",
+  "description": "One local website for every project that runs a server, writes logs or lives on GitLab.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

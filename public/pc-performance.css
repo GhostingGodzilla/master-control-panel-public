@@ -1,0 +1,39 @@
+/* My PC performance: responsive cards, readings and range controls. */
+.perf-card { min-width: 0; max-width: 100%; margin: 18px 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow-wrap: anywhere; }
+.perf-card h2 { font-size: 16px; margin: 0 0 12px; }
+.perf-card h3 { font-size: 13px; margin: 0 0 6px; }
+.perf-status { min-height: 1.5em; overflow-wrap: anywhere; }
+.perf-live { margin-top: 12px; }
+.perf-tile strong.perf-warm, .perf-warm { color: var(--yellow); }
+.perf-tile strong.perf-hot, .perf-hot { color: var(--red); }
+.perf-history-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.perf-history-head h2 { margin: 0 0 4px; }
+.perf-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
+.perf-toggle button[aria-pressed="true"] { color: var(--text); background: #142e38; border-color: var(--cyan); }
+.perf-stack { display: grid; gap: 18px; min-width: 0; }
+.perf-stack > .perf-card { margin: 0; }
+.perf-plot { min-width: 0; margin-top: 14px; }
+.perf-readings { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); gap: 10px 16px; margin: 14px 0; font-size: 13px; }
+.perf-readings dt { color: var(--muted); }
+.perf-readings dd { margin: 0; overflow-wrap: anywhere; }
+.perf-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 24px; min-width: 0; container-type: inline-size; }
+/* Drive names are long: the drive list takes two columns once there are at least two. */
+@container (min-width: 560px) { .perf-part-wide { grid-column: span 2; } }
+.perf-drives { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.perf-part { min-width: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.perf-part h3 { margin: 0; font-size: 14px; }
+.perf-part .perf-part-name { margin: 2px 0 0; }
+.perf-part .perf-readings { margin: 10px 0; }
+.perf-part > p.hint { margin: 6px 0 0; }
+.perf-cores { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; font-size: 12px; }
+.perf-cores li { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.perf-sessions { list-style: none; margin: 0; padding: 0; }
+.perf-sessions li { padding: 14px 0; border-top: 1px solid var(--line); }
+.perf-sessions li:first-child { border-top: 0; padding-top: 0; }
+.perf-sessions li:last-child { padding-bottom: 0; }
+.perf-sessions p { margin: 5px 0 0; }
+@media (max-width: 560px) {
+  .perf-card { padding: 15px 13px; }
+  .perf-readings { gap: 9px 12px; }
+  .perf-history-head { align-items: flex-start; }
+}

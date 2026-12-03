@@ -1,0 +1,44 @@
+{
+  "id": "mystnodes",
+  "version": "1.0.0",
+  "name": "MystNodes",
+  "icon": "MN",
+  "order": 150,
+  "description": "Keeps a MystNodes (Mysterium) node online, shows its earnings and fixes it when the launcher gets stuck.",
+  "needs": "The MystNodes Launcher for Windows.",
+  "workspace": {
+    "label": "MYSTERIUM NODE",
+    "description": "Keep the MystNodes node online and fix it when the launcher gets stuck.",
+    "sections": [
+      {
+        "id": "node",
+        "label": "Node",
+        "description": "Live node status, start and stop, and the one-click fix.",
+        "icon": "ND"
+      },
+      {
+        "id": "history",
+        "label": "History",
+        "description": "Outages, restarts, traffic, and automatic recovery.",
+        "icon": "HS"
+      },
+      {
+        "id": "earnings",
+        "label": "Earnings",
+        "description": "Unsettled and lifetime earnings, settlements and sessions.",
+        "icon": "MY"
+      }
+    ]
+  },
+  "detect": [
+    "%USERPROFILE%/.mystnodes-new-bin",
+    "%LOCALAPPDATA%/Packages/com.flutter.mystnodes_1v9z4e1wp9dzc"
+  ],
+  "scripts": [
+    "myst-extras.js",
+    "mystnodes.js"
+  ],
+  "data": [
+    "mystnodes-history.json"
+  ]
+}

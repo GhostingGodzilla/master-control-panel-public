@@ -1,0 +1,72 @@
+/* AI Video Manager pages. Uses the panel's colour variables, so the dark and light themes both apply. */
+.vm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 14px; align-items: start; }
+.vm-grid > .pc-card, .vm-card { margin: 0 0 14px; min-width: 0; }
+.vm-stats { margin-bottom: 14px; }
+.vm-picker { margin: 0 0 10px; }
+.vm-inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.vm-inline select { min-width: min(420px, 70vw); }
+.vm-body { min-width: 0; }
+.vm-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.vm-form .row { align-items: flex-end; }
+.vm-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12.5px; color: var(--muted); }
+.vm-field > span { font-weight: 600; }
+.vm-field input[type="text"], .vm-field input[type="password"], .vm-field select, .vm-field textarea { width: 100%; min-width: 0; }
+.vm-field textarea, .vm-card textarea { font: inherit; font-size: 13px; padding: 9px 10px; color: var(--text); background: var(--input); border: 1px solid var(--line-2); border-radius: 7px; resize: vertical; box-sizing: border-box; width: 100%; }
+.vm-field input[type="number"] { width: 110px; }
+.vm-short-input { width: 90px !important; }
+.vm-time { width: 92px; font-family: var(--mono); font-size: 12px; }
+.vm-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; }
+.vm-list { margin: 6px 0; padding-left: 18px; }
+.vm-list li { margin: 3px 0; overflow-wrap: anywhere; }
+.vm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.vm-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.vm-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.vm-table tr:last-child td { border-bottom: 0; }
+.vm-table .row { flex-wrap: wrap; gap: 4px; }
+.vm-cut.rejected td { opacity: .6; }
+.vm-mini { display: flex; flex-direction: column; gap: 2px; min-width: 140px; margin-bottom: 4px; }
+.vm-jobs-strip { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.vm-job-line { display: grid; grid-template-columns: auto auto minmax(120px, 220px) 1fr auto; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+.vm-video { width: 100%; max-height: 62vh; background: #000; border-radius: 8px; display: block; }
+.vm-video.vm-vertical { width: auto; height: 62vh; max-width: 100%; aspect-ratio: 9 / 16; margin: 0 auto; }
+.vm-video.vm-small { height: 320px; margin: 8px 0 0; }
+.vm-timeline { position: relative; height: 22px; margin: 10px 0 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; overflow: hidden; }
+.vm-seg { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: var(--yellow); opacity: .75; }
+.vm-seg.approved { background: var(--green); }
+.vm-seg.rejected { background: var(--line-2); opacity: .55; }
+.vm-seg.k-scene { top: 11px; }
+.vm-seg.k-silence { bottom: 11px; }
+.vm-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--cyan); pointer-events: none; }
+.vm-chart { width: 100%; height: 120px; margin-top: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.vm-transcript { max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--panel-2); }
+.vm-transcript.tall { max-height: 560px; }
+.vm-transcript p { margin: 4px 6px; }
+.vm-seg-line { display: block; width: 100%; text-align: left; white-space: normal; min-height: 0; padding: 4px 8px; background: transparent; border: 0; font-weight: 400; font-size: 13px; }
+.vm-seg-line:hover { background: var(--panel); }
+.vm-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; max-height: 420px; overflow: auto; }
+pre.vm-pre { font-family: var(--mono); }
+.vm-log { margin-top: 10px; max-height: 300px; overflow-y: auto; font-family: var(--mono); font-size: 12px; background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.vm-log .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vm-outputs { display: flex; flex-direction: column; gap: 8px; }
+.vm-output { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.vm-frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.vm-frame { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 6px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; white-space: normal; min-height: 0; font-weight: 400; }
+.vm-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; display: block; }
+.vm-frame[aria-pressed="true"] { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--cyan); }
+.vm-thumb-preview { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; container-type: inline-size; }
+.vm-thumb-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.vm-thumb-text { position: absolute; left: 4%; right: 4%; text-align: center; white-space: pre-line; font-family: Arial, "Segoe UI", sans-serif; font-weight: 700; line-height: 1.15; color: #fff; }
+.vm-thumb-text:empty { display: none; }
+.vm-thumb-text.pos-top { top: 8%; } .vm-thumb-text.pos-middle { top: 50%; transform: translateY(-50%); } .vm-thumb-text.pos-bottom { bottom: 8%; }
+.vm-thumb-text.size-small { font-size: 4.2cqw; } .vm-thumb-text.size-medium { font-size: 5.9cqw; } .vm-thumb-text.size-large { font-size: 7.8cqw; }
+.vm-thumb-text.color-white { color: #fff; } .vm-thumb-text.color-yellow { color: #ffe14d; } .vm-thumb-text.color-cyan { color: #7fe7ff; } .vm-thumb-text.color-red { color: #ff5a5a; }
+.vm-thumb-text.outline { -webkit-text-stroke: .35cqw #000; paint-order: stroke fill; }
+.vm-thumb-text.box { background: rgba(0, 0, 0, .55); padding: 1.2cqw 1.6cqw; left: 10%; right: 10%; border-radius: 4px; }
+.vm-setup { border-top: 1px solid var(--line); padding: 10px 0; }
+.vm-setup .row { margin: 4px 0; flex-wrap: nowrap; }
+.vm-cmd { display: block; flex: 1 1 auto; overflow-x: auto; white-space: pre; background: var(--input); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+@media (max-width: 760px) {
+  .vm-job-line { grid-template-columns: auto 1fr; }
+  .vm-video.vm-vertical { height: 50vh; }
+  .vm-inline select { min-width: 0; width: 100%; }
+}

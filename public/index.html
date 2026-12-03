@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master Control Panel</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#10151d">
+  <meta name="color-scheme" content="dark light">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/personal.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pc-performance.css">
+  <link rel="stylesheet" href="/pc-stability.css">
+  <link rel="stylesheet" href="/pc-extra.css">
+  <link rel="stylesheet" href="/panel-extras.css">
+  {{ADDON_STYLES}}
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" data-link aria-label="Master Control Panel home"><span class="brand-mark" aria-hidden="true">MCP</span><span>Master <br>Control Panel<small>YOUR LOCAL WORKSPACE</small></span></a>
+      <div class="environment-label"><span class="environment-dot" aria-hidden="true"></span>Local environment<span class="environment-tag">PC</span></div>
+      <p class="nav-label">YOUR WORKSPACE</p>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-foot">
+        <span class="online">Panel online</span>
+        <p>Closing this page never stops a server or website.</p>
+        <div class="sidebar-actions">
+          <button id="theme-toggle" class="btn quiet small" type="button" aria-pressed="false" title="Switch to the light theme">🌙 Dark</button>
+          <button id="stop-panel" class="btn quiet small" type="button">Stop panel</button>
+        </div>
+      </div>
+    </aside>
+    <div class="main-column">
+      <details id="running-status" class="running-status is-empty" aria-label="Background services">
+        <summary>
+          <span class="light busy" aria-hidden="true"></span>
+          <strong>Running now</strong>
+          <span id="running-count" class="running-count" role="status">Checking…</span>
+          <span id="running-names" class="running-names">Checking background services</span>
+          <span class="running-disclosure" aria-hidden="true">Details</span>
+        </summary>
+        <div class="running-body">
+          <p id="running-updated" class="hint">Checking which servers and website services are active.</p>
+          <div id="running-list" class="running-list"></div>
+          <p class="running-foot">These services keep running when you leave the panel. <a href="/" data-link>All service controls →</a></p>
+        </div>
+      </details>
+      <main id="view" class="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+  <script nonce="{{NONCE}}" src="/addons.js"></script>
+  <script nonce="{{NONCE}}" src="/navigation.js"></script>
+  <script nonce="{{NONCE}}" src="/addon-host.js"></script>
+  <script nonce="{{NONCE}}" src="/my-pc.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-apps.js"></script>
+  <script nonce="{{NONCE}}" src="/turbo.js"></script>
+  <script nonce="{{NONCE}}" src="/daily-hub.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-records.js"></script>
+  <script nonce="{{NONCE}}" src="/system-tools.js"></script>
+  <script nonce="{{NONCE}}" src="/project-backups.js"></script>
+  <script nonce="{{NONCE}}" src="/charts.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-hardware.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-performance.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-stability.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-network.js"></script>
+  <script nonce="{{NONCE}}" src="/pc-disk.js"></script>
+  <script nonce="{{NONCE}}" src="/repo-sizes.js"></script>
+  <script nonce="{{NONCE}}" src="/panel-tools.js"></script>
+  <script nonce="{{NONCE}}" src="/app.js"></script>
+  <script nonce="{{NONCE}}" src="/settings.js"></script>
+  {{ADDON_SCRIPTS}}
+</body>
+</html>

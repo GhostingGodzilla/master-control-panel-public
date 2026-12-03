@@ -1,0 +1,22 @@
+{
+  "name": "master-control-panel",
+  "displayName": "Master Control Panel",
+  "description": "One local website for every project that runs a server, writes logs or lives on GitLab.",
+  "version": "1.0.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "open": "node scripts/launch.js",
+    "test": "node --test \"test/*.test.js\" \"addons/*/test/*.test.js\"",
+    "check": "node scripts/check.js",
+    "check:ui": "node scripts/check-panel-ui.js",
+    "check:updates-ui": "node scripts/check-batch-updates-ui.js",
+    "check:anime-ui": "node addons/anime/scripts/check-anime-ui.js",
+    "export": "node scripts/export.js",
+    "setup:speech": "node addons/ai/scripts/setup-speech.js"
+  }
+}

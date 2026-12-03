@@ -1,0 +1,38 @@
+{
+  "id": "ai",
+  "version": "1.0.0",
+  "name": "AI coding",
+  "icon": "AI",
+  "order": 210,
+  "quick": "Codex and Claude Code",
+  "description": "Ask Codex or Claude Code about your projects with the sign-in you already have, or chat with a local Ollama model.",
+  "needs": "Codex, Claude Code or Ollama. Nothing is installed for you.",
+  "pages": [
+    {
+      "path": "/ai",
+      "title": "AI coding"
+    },
+    {
+      "path": "/ai/local",
+      "title": "Local AI"
+    }
+  ],
+  "detect": [
+    "%USERPROFILE%/.codex/auth.json",
+    "%USERPROFILE%/.claude/.credentials.json",
+    "%LOCALAPPDATA%/Programs/Ollama/ollama.exe"
+  ],
+  "scripts": [
+    "voice-input.js",
+    "local-ai.js",
+    "cloud-ai.js",
+    "ai.js"
+  ],
+  "settings": [
+    {
+      "key": "included",
+      "label": "Assistants that may run",
+      "hint": "Type codex, claude or both. List one only after turning off paid extra usage in that account, so a question can never cost more than your plan."
+    }
+  ]
+}

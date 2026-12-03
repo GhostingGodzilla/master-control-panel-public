@@ -1,0 +1,130 @@
+/* New panel components (health summary, settings & backup, sidebar actions) and the light theme.
+   Loaded after every other stylesheet, so the html[data-theme="light"] rules below override the
+   dark defaults in app.css. The dark theme is the :root default and is left untouched. */
+
+/* ---------- sidebar actions ---------- */
+.sidebar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- global health summary (Overview) ---------- */
+.health-card { display: grid; gap: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 18px 20px; border-left: 4px solid var(--dim); }
+.health-card.status-ok { border-left-color: var(--green); }
+.health-card.status-warn { border-left-color: var(--yellow); }
+.health-card.status-bad { border-left-color: var(--red); }
+.health-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.health-top .health-score { display: flex; align-items: center; gap: 10px; }
+.health-top .health-score strong { font-size: 18px; }
+.health-top .hint { margin: 0; }
+.health-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+.health-check { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); min-width: 0; }
+.health-check .light { margin-top: 5px; }
+.health-check-body { min-width: 0; flex: 1; }
+.health-check-body strong { display: block; font-size: 12.5px; }
+.health-check-body span { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.health-check-value { margin-left: auto; font-weight: 700; font-size: 12px; white-space: nowrap; }
+
+/* ---------- settings & backup page ---------- */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.settings-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 20px; display: grid; gap: 12px; align-content: start; }
+.settings-card h2 { font-size: 16px; }
+.settings-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+.settings-card .row { margin-top: 2px; }
+.theme-choice { display: flex; gap: 10px; flex-wrap: wrap; }
+.theme-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line-2); margin-right: 6px; vertical-align: -1px; }
+.theme-swatch.dark { background: #10151d; }
+.theme-swatch.light { background: #f4f6fa; }
+
+/* ---------- light theme: palette ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f6; --side: #ffffff; --panel: #ffffff; --panel-2: #eaeef4; --input: #ffffff;
+  --line: #d6dee8; --line-2: #b4c0d0;
+  --text: #1b2430; --muted: #55637a; --dim: #7c8aa0;
+  --cyan: #1f6fd0; --green: #1c8a52; --red: #c62828; --yellow: #9a6a00; --purple: #6a3fd0; --accent: #2f6fb0;
+  --orange: #c25700; --github: #6a3fd0;
+  --btn: #e7ecf3;
+  --btn-green: #d9f0e3; --btn-red: #f6dbde; --btn-steel: #dce7f6; --btn-amber: #f4e7c9; --btn-teal: #d7ecf0;
+}
+
+/* ---------- light theme: components with hard-coded dark colours ---------- */
+html[data-theme="light"] .skip-link { color: #ffffff; }
+html[data-theme="light"] .brand-mark { background: #223653; border-color: #3d5a82; color: #bdd7ff; }
+html[data-theme="light"] #nav a[aria-current="page"] { background: #e3edfb; border-color: #b9cdf0; color: #1b3a66; }
+html[data-theme="light"] #nav a[aria-current="page"] .nav-icon { background: #d2e2f7; color: #1b3a66; }
+html[data-theme="light"] .running-status { background: #e6f5ec; border-bottom-color: #bfe3cd; border-left-color: var(--green); }
+html[data-theme="light"] .running-count { background: #d3ecdd; border-color: #a9d6ba; color: var(--green); }
+html[data-theme="light"] .running-status.is-stale { background: #fbf3e0; border-color: var(--yellow); }
+html[data-theme="light"] .running-status.is-stale .running-count { background: #f4e7c9; color: var(--yellow); border-color: #e0c98a; }
+html[data-theme="light"] .running-status.is-empty { background: var(--panel); border-color: var(--line-2); }
+html[data-theme="light"] .service.service-on { border-color: #a9d6ba; }
+html[data-theme="light"] .service.service-warn { border-color: #e0c98a; }
+html[data-theme="light"] .nav-count { color: #7a1620; }
+html[data-theme="light"] .badge.on { color: var(--green); border-color: #a9d6ba; }
+html[data-theme="light"] .badge.off { color: var(--red); border-color: #e6b3b3; }
+html[data-theme="light"] .badge.warn { color: var(--yellow); border-color: #e6d29a; }
+html[data-theme="light"] .badge.gl { color: #b5541a; border-color: #e6b48f; }
+html[data-theme="light"] .badge.own { color: var(--cyan); border-color: #a9c4e6; }
+html[data-theme="light"] .badge.gh { color: #3a3f47; }
+html[data-theme="light"] .badge.none { color: var(--yellow); border-color: #e6d29a; }
+html[data-theme="light"] .badge.needs { color: var(--orange); border-color: #e6b48f; background: #f7e6d5; }
+html[data-theme="light"] .badge.gh-only { color: var(--github); border-color: #c9b8e6; background: #ece6f7; }
+html[data-theme="light"] .chip.needs { color: var(--orange); background: #f7e6d5; }
+html[data-theme="light"] .chip.gh-only { color: var(--github); background: #ece6f7; }
+html[data-theme="light"] .project .note { color: #7a5a00; background: #fdf4d8; border-color: #ecd9a0; }
+html[data-theme="light"] .path { color: #1b3a5c; }
+html[data-theme="light"] th { background: #eef1f6; }
+html[data-theme="light"] tr.group td { background: #e8eef7; }
+html[data-theme="light"] .repo[open] { background: #f2f5fa; }
+html[data-theme="light"] .legend-item.active { background: #e3edfb; }
+html[data-theme="light"] .breadcrumbs li + li::before { color: #9aa6b8; }
+html[data-theme="light"] .btn.accent { color: #ffffff; }
+html[data-theme="light"] input[type="time"], html[data-theme="light"] input[type="date"], html[data-theme="light"] .cs-workspace input[type="datetime-local"] { color-scheme: light; }
+html[data-theme="light"] .toast { background: #e3edfb; border-color: #b9cdf0; border-left-color: var(--cyan); color: var(--text); }
+html[data-theme="light"] .toast.error { background: #f7dde0; border-color: #e6b3b3; border-left-color: var(--red); }
+html[data-theme="light"] .page-error { background: #f7dde0; border-color: #e6b3b3; }
+html[data-theme="light"] .planned-card { background: #f7f9fc; border-color: #c7d2e0; }
+html[data-theme="light"] .planned-card .badge.planned { background: #e8eef7; color: #1b3a66; border-color: #c7d2e0; }
+html[data-theme="light"] .planned-card.idea { border-color: #e0c98a; }
+html[data-theme="light"] .planned-card .badge.idea { background: #f4e7c9; color: var(--yellow); border-color: #e0c98a; }
+html[data-theme="light"] .planned-card.done { border-color: #a9d6ba; background: var(--panel); }
+html[data-theme="light"] .planned-card .badge.done { background: #d9f0e3; color: var(--green); border-color: #a9d6ba; }
+html[data-theme="light"] .planned-card.blocked { border-color: #e6b3b3; }
+html[data-theme="light"] .planned-card .badge.blocked { background: #f6dbde; color: var(--red); border-color: #e6b3b3; }
+html[data-theme="light"] .ws-icon { background: #e3edfb; border-color: #b9cdf0; color: #1b3a66; }
+html[data-theme="light"] .destination-icon { background: #e3edfb; color: #1b3a66; }
+html[data-theme="light"] .workspace-card:hover { background: #f2f5fa; border-color: #a9c4e6; }
+html[data-theme="light"] .destination-card:hover { background: #f2f5fa; border-color: #a9c4e6; }
+html[data-theme="light"] .workspace-tabs a[aria-current="page"] { color: #1b3a66; border-bottom-color: var(--accent); }
+html[data-theme="light"] .pc-apps-group { border-color: #c7d2e0; }
+html[data-theme="light"] .pcx-toggle [aria-pressed="true"] { background: #e3edfb; }
+html[data-theme="light"] .pcx-port.pcx-open { border-color: #a9c4e6; }
+html[data-theme="light"] .pcx-port.pcx-local { border-color: #a9d6ba; }
+html[data-theme="light"] .pcx-port.pcx-hit { background: #e3edfb; }
+html[data-theme="light"] .pc-selectable-table tbody tr:hover { background: #eef1f6; }
+html[data-theme="light"] .turbo-bolt { background: #e3e8f0; }
+html[data-theme="light"] .turbo-switch { background: #e3edfb; border-color: #b9cdf0; color: #1b3a66; }
+html[data-theme="light"] .turbo-button.on { background: linear-gradient(135deg, #fbe6bf, #f7ecc9); border-color: #d9a441; }
+html[data-theme="light"] .turbo-button.on .turbo-name, html[data-theme="light"] .turbo-button.on .turbo-state { color: #6b4a00; }
+html[data-theme="light"] .turbo-button.on .turbo-bolt { background: #f0b232; color: #1a1205; }
+html[data-theme="light"] .turbo-hero.on { background: linear-gradient(135deg, #fbe6bf, var(--panel) 60%); }
+html[data-theme="light"] .turbo-switch.on { background: #f0b232; border-color: #f0b232; color: #1a1205; }
+html[data-theme="light"] .turbo-switch.on .turbo-bolt { background: #1a1205; color: #f0b232; }
+
+/* The console follows the theme: a light terminal in light mode, dark in dark mode. */
+html[data-theme="light"] .console-wrap { background: #f7f9fc; border-color: var(--line); }
+html[data-theme="light"] .console { color: #1b2430; }
+html[data-theme="light"] .console .k-noise { color: #8a94a4; }
+html[data-theme="light"] .console .k-reply, html[data-theme="light"] .console .k-normal, html[data-theme="light"] .console .k-blank { color: #1b2430; }
+html[data-theme="light"] .tabs button[aria-selected="true"] { background: #eef1f6; }
+html[data-theme="light"] .pt-console mark { background: #f4e7c9; color: #1b2430; }
+
+/* Settings: add-ons */
+.settings-card.wide { grid-column: 1 / -1; }
+.addon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 12px; }
+.addon { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.addon-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.addon-head .check { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.addon-head h3 { margin: 0; font-size: 14px; }
+.addon-settings form { display: grid; gap: 10px; padding-top: 8px; justify-items: start; }
+.addon-settings label { display: grid; gap: 4px; width: 100%; font-size: 12.5px; }
+.settings-card form.row input { flex: 1 1 220px; min-width: 0; }
+.welcome-card ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.8; }

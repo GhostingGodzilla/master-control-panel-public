@@ -1,0 +1,5 @@
+.mcp-data/
+.test-tmp/
+node_modules/
+# Written by the VS Code HTML preview extension, not part of the panel
+.php-preview-router.php
