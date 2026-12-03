@@ -17,13 +17,13 @@ const when = days => new Date(now - days * 86400000).toISOString();
 function fixture() {
   return {
     system: [
-      { at: when(4), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 268435582, message: '' },
-      { at: when(4), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x1000007E' },
+      { at: when(4), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 26, message: '' },
+      { at: when(4), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x0000001A' },
       { at: when(3), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 0, message: '' },
       { at: when(3), id: 41, provider: 'Microsoft-Windows-Hyper-V-Hypervisor', bugcheckCode: 0, message: '' },
       { at: when(3), id: 6008, provider: 'EventLog', bugcheckCode: 0, message: 'unexpected shutdown' },
-      { at: when(5), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 313, message: '' },
-      { at: when(5), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x00000139' }
+      { at: when(5), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 80, message: '' },
+      { at: when(5), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x00000050' }
     ],
     whea: [
       { at: when(5), id: 19, provider: 'Microsoft-Windows-WHEA-Logger', message: 'Reported by component: Processor Core\r\nError Type: Internal parity error', level: 'Information' },
@@ -59,9 +59,9 @@ test('stability reading filters providers, counts paired stop records once and b
   const pc = new PCStability({ dataDir: dir, now: () => now, powershell: fakePowerShell(readings) });
   const result = await pc.view({ refresh: true, days: 30 });
   assert.equal(result.bluescreens.length, 2);
-  assert.equal(result.bluescreens[0].code, '0x1000007E');
-  assert.equal(result.bluescreens[0].name, 'SYSTEM_THREAD_EXCEPTION_NOT_HANDLED');
-  assert.equal(result.bluescreens[1].name, 'KERNEL_SECURITY_CHECK_FAILURE');
+  assert.equal(result.bluescreens[0].code, '0x0000001A');
+  assert.equal(result.bluescreens[0].name, 'MEMORY_MANAGEMENT');
+  assert.equal(result.bluescreens[1].name, 'PAGE_FAULT_IN_NONPAGED_AREA');
   assert.equal(result.suddenShutdowns.length, 1);
   assert.equal(result.hardwareErrors.length, 2);
   assert.equal(result.hardwareErrors.find(e => e.corrected).component, 'Processor Core');
@@ -89,20 +89,20 @@ test('security status, alerts, stable alert ids, and WER stop-code parsing', asy
   assert.ok(alerts.some(a => a.id === 'security:signatures-old'));
   assert.ok(alerts.some(a => a.id === 'firewall:Public'));
   assert.deepEqual(pc.alerts().map(a => a.id), alerts.map(a => a.id));
-  assert.equal(codeHex(268435582), '0x1000007E');
+  assert.equal(codeHex(268435598), '0x1000008E');
 });
 
 test('nearby same-code crashes are preserved and cross-source reports are paired only once', () => {
   const pc = Object.create(PCStability.prototype);
   const at = minutes => new Date(now - minutes * 60000).toISOString();
-  const kernel = minutes => ({ at: at(minutes), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 209 });
-  const report = minutes => ({ at: at(minutes), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x000000d1' });
+  const kernel = minutes => ({ at: at(minutes), id: 41, provider: 'Microsoft-Windows-Kernel-Power', bugcheckCode: 159 });
+  const report = minutes => ({ at: at(minutes), id: 1001, provider: 'Microsoft-Windows-WER-SystemErrorReporting', message: 'The bugcheck was: 0x0000009f' });
   const twoKernels = [kernel(5), kernel(10)];
   assert.equal(pc.makeBluescreens(twoKernels).length, 2);
   assert.equal(pc.makeBluescreens([report(4.9), ...twoKernels, report(9.9)]).length, 2);
   assert.equal(pc.makeBluescreens([kernel(5), report(4.9), report(9.9)]).length, 2);
   assert.equal(pc.makeBluescreens([report(4.9), report(9.9)]).length, 2);
-  assert.equal(pc.makeBluescreens([kernel(5), { ...report(4.9), message: 'The bugcheck was: 0x00000139' }]).length, 2);
+  assert.equal(pc.makeBluescreens([kernel(5), { ...report(4.9), message: 'The bugcheck was: 0x00000050' }]).length, 2);
   assert.equal(pc.makeBluescreens([kernel(5), report(30)]).length, 2);
   assert.deepEqual(pc.makeBluescreens([
     { ...kernel(5), at: null }, { ...report(5), at: 'invalid' },

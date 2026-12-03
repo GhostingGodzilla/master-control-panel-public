@@ -29,7 +29,7 @@ try {
     }
     $out.gpus = @(Get-CimInstance Win32_VideoController | Where-Object { $_.PNPDeviceID -like 'PCI\*' } | ForEach-Object {
         $bytes = if ($vram.ContainsKey([string]$_.Name)) { $vram[[string]$_.Name] } else { [double]$_.AdapterRAM }
-        # PCI\VEN_10DE&DEV_1F02&SUBSYS_37341462: the last four digits of SUBSYS name the card's maker (3842 = EVGA).
+        # PCI\VEN_10DE&DEV_1234&SUBSYS_12341462: the last four digits of SUBSYS name the card's maker (1462 = MSI).
         $maker = if ([string]$_.PNPDeviceID -match 'SUBSYS_[0-9A-F]{4}([0-9A-F]{4})') { $Matches[1] } else { '' }
         $date = if ($_.DriverDate) { $_.DriverDate.ToString('yyyy-MM-dd') } else { '' }
         @{ name = [string]$_.Name; vram = $bytes; driver = [string]$_.DriverVersion; driverDate = $date; maker = $maker }
@@ -119,7 +119,7 @@ try {
 
 try {
     # USB and Bluetooth devices: mouse, keyboard, headset, microphone, cooler, lighting... One USB device shows up as several
-    # parts (USB\VID_046D&PID_C539, HID\VID_046D&PID_C539&MI_01&COL01, ...); the parts' classes tell what it is, and the
+    # parts (USB\VID_046D&PID_1234, HID\VID_046D&PID_1234&MI_01&COL01, ...); the parts' classes tell what it is, and the
     # name the device reports about itself ("MX Master 3", "Gaming Keyboard") is usually its model.
     $pnp = @(Get-PnpDevice -PresentOnly)
     $parts = @{}

@@ -16,13 +16,13 @@ const GiB = 1024 ** 3;
 
 test('fingerprint captures key hardware and differences identify added, removed and changed specs', () => {
   const before = fingerprint({
-    cpu: { name: 'CPU A' }, memory: [{ bytes: 16 * GiB, configured: 3200, part: 'F4-3600C16-8GTZN' }],
-    gpus: [{ name: 'NVIDIA GPU', driver: '32.0.16.2101' }], disks: [{ name: 'Drive A' }],
+    cpu: { name: 'CPU A' }, memory: [{ bytes: 16 * GiB, configured: 3000, part: 'F4-3200C14-16GVK' }],
+    gpus: [{ name: 'NVIDIA GPU', driver: '32.0.15.7216' }], disks: [{ name: 'Drive A' }],
     board: { model: 'Board A', bios: '1.0' }, os: { name: 'Windows', release: '11', build: '1', revision: '2' }
   });
   const after = fingerprint({ cpu: { name: 'CPU B' }, disks: [{ name: 'Drive B' }] });
-  assert.equal(before['Memory speed'], '3200');
-  assert.equal(before['Graphics 1 driver'], '621.01');
+  assert.equal(before['Memory speed'], '3000');
+  assert.equal(before['Graphics 1 driver'], '572.16');
   assert.deepEqual(differences(before, after).find(change => change.what === 'Processor'), { what: 'Processor', before: 'CPU A', after: 'CPU B' });
   assert.ok(differences(before, after).some(change => change.what === 'BIOS' && change.after === null));
   assert.ok(differences(before, after).some(change => change.what === 'Drives' && change.after === 'Drive B'));

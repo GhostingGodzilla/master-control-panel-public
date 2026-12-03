@@ -6,7 +6,7 @@ test('WinGet parsing retains spaced names and versions and rejects unrecognized 
  const text='Name                 Id                Version       Available\n----------------------------------------------------------------\nExample App          Vendor.App        < 1.0         2.0\n1 upgrades available.';
  assert.deepEqual(parseUpgrades(text),[{name:'Example App',id:'Vendor.App',installed:'< 1.0',available:'2.0'}]);
  assert.deepEqual(parseUpgrades('No available upgrade found.'),[]);assert.throws(()=>parseUpgrades('network failure'));
- assert.equal(newer('621.01','617.42'),true);assert.equal(newer('617.42','621.01'),false);
+ assert.equal(newer('572.16','566.36'),true);assert.equal(newer('566.36','572.16'),false);
 });
 async function fixture(t) {
  const dataDir=await fs.mkdtemp(path.join(__dirname,'../.test-tmp/pc-')); t.after(()=>fs.rm(dataDir,{recursive:true,force:true}));

@@ -32,15 +32,15 @@ test('catalogue lookup finds original/subtitle version and does not treat raw la
 });
 
 test('curated split-cour rules keep season two parts and correct episode offsets', () => {
-  const result = rulesToSegments(season({ seasonNumber: 9, seasonSlug: 'season-2', seasonTitle: 'Season 2', episodes: [1, 12, 13, 24] }), { slug: 'season-2' }, { rules: [rule({ season: 1, id: 39535, end: 11 }), rule({ season: 2, id: 51179, end: 12 }), rule({ season: 2, id: 55888, start: 13, end: 24 })] });
-  assert.deepEqual(result.segments, [{ malId: 51179, startEpisode: 1, endEpisode: 12, targetStartEpisode: 1 }, { malId: 55888, startEpisode: 13, endEpisode: 24, targetStartEpisode: 1 }]);
+  const result = rulesToSegments(season({ seasonNumber: 9, seasonSlug: 'season-2', seasonTitle: 'Season 2', episodes: [1, 12, 13, 24] }), { slug: 'season-2' }, { rules: [rule({ season: 1, id: 1001, end: 11 }), rule({ season: 2, id: 1002, end: 12 }), rule({ season: 2, id: 1003, start: 13, end: 24 })] });
+  assert.deepEqual(result.segments, [{ malId: 1002, startEpisode: 1, endEpisode: 12, targetStartEpisode: 1 }, { malId: 1003, startEpisode: 13, endEpisode: 24, targetStartEpisode: 1 }]);
 });
 
 test('absolute rules require sequence evidence and convert continuous CR numbers to MAL episodes', () => {
-  const s = season({ seasonNumber: 6, seasonSlug: 'season-2', episodes: [171, 172], maxEpisode: 172, sequenceNumbers: { 171: 1, 172: 2 } });
-  const result = rulesToSegments(s, { slug: 'season-2' }, { rules: [rule({ season: 2, id: 61967, start: 1, end: 7, absoluteStart: 171 })] });
-  assert.equal(result.mode, 'absolute'); assert.deepEqual(result.segments, [{ malId: 61967, startEpisode: 171, endEpisode: 177, targetStartEpisode: 1 }]);
-  const missing = rulesToSegments({ ...s, sequenceNumbers: {} }, { slug: 'season-2' }, { rules: [rule({ season: 2, start: 1, end: 7, absoluteStart: 171 })] });
+  const s = season({ seasonNumber: 6, seasonSlug: 'season-2', episodes: [101, 102], maxEpisode: 102, sequenceNumbers: { 101: 1, 102: 2 } });
+  const result = rulesToSegments(s, { slug: 'season-2' }, { rules: [rule({ season: 2, id: 1004, start: 1, end: 7, absoluteStart: 101 })] });
+  assert.equal(result.mode, 'absolute'); assert.deepEqual(result.segments, [{ malId: 1004, startEpisode: 101, endEpisode: 107, targetStartEpisode: 1 }]);
+  const missing = rulesToSegments({ ...s, sequenceNumbers: {} }, { slug: 'season-2' }, { rules: [rule({ season: 2, start: 1, end: 7, absoluteStart: 101 })] });
   assert.equal(missing.segments.length, 0);
 });
 

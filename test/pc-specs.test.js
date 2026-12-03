@@ -5,105 +5,96 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { PCSpecs, summarize, cpuName, cpuFamily, gpuDriver, driveKind, driveSize, ratedSpeed, chipset } = require('../lib/pc-specs');
 
-// The shape scripts/pc-specs.ps1 prints. The PC is made up.
-const ssd850 = { media: 'SSD', name: 'Samsung SSD 860 EVO 500GB', bytes: 500107862016, health: 'Healthy', bus: 'SATA' };
-const ssd970 = { media: 'SSD', name: 'Samsung SSD 980 PRO 2TB', bytes: 2000398934016, health: 'Healthy', bus: 'NVMe' };
-const stick = { part: 'F4-3600C16-8GTZN', bytes: 8589934592, maker: 'G Skill Intl', type: 26, configured: 3200, speed: 2133, slot: 'BANK 0 Controller0-ChannelA', mv: 1200 };
-const stickB = { ...stick, slot: 'BANK 1 Controller0-ChannelB' };
+// The shape scripts/pc-specs.ps1 prints. The PC is invented: do not paste a real reading here.
+const sata = { media: 'SSD', name: 'Crucial MX500 250GB', bytes: 250059350016, health: 'Healthy', bus: 'SATA' };
+const nvme = { media: 'SSD', name: 'Crucial P3 Plus 4TB', bytes: 4000787030016, health: 'Healthy', bus: 'NVMe' };
+const stick = { part: 'F4-3200C14-16GVK', bytes: 17179869184, maker: 'G.SKILL', type: 26, configured: 2666, speed: 2400, slot: 'Controller0-ChannelA-DIMM1', mv: 1350 };
 const usb = (vid, pid, name, reported, classes, media = [], extra = {}) => ({ vid, pid, name, reported, classes, media, gamepad: false, printer: false, ...extra });
 const letter = (disk, drive, label, bytes) => ({ disk, drive, label, bytes });
 const PRINTERS = [
-  { port: 'Microsoft.Office.OneNote_16001.14326.22594.0_x64__8wekyb3d8bbwe_microsoft.onenoteim_S-1-5-21-1', default: false, name: 'OneNote for Windows 10', driver: 'Microsoft Software Printer Driver', network: false },
   { port: 'PORTPROMPT:', default: true, name: 'Microsoft Print to PDF', driver: 'Microsoft Print To PDF', network: false },
-  { port: 'SHRFAX:', default: false, name: 'Fax', driver: 'Microsoft Shared Fax Driver', network: false }];
+  { port: 'PORTPROMPT:', default: false, name: 'Microsoft XPS Document Writer', driver: 'Microsoft XPS Document Writer v4', network: false }];
 const DEVICES = [
-  usb('0B05', '18F3', 'USB Composite Device', 'AURA LED Controller', ['HIDClass', 'USB', 'USBDevice']),
-  usb('0B05', '1996', 'USB Composite Device', 'USB Audio', ['HIDClass', 'MEDIA', 'USB'], ['Realtek USB2.0 Audio']),
-  usb('8087', '0032', 'Intel(R) Wireless Bluetooth(R)', '', ['Bluetooth']),
-  usb('B58E', '9E84', 'USB Composite Device', 'Snowball Microphone', ['HIDClass', 'MEDIA', 'USB'], ['Snowball']),
-  usb('9886', '0018', 'USB Composite Device', '', ['HIDClass', 'MEDIA', 'USB'], ['Astro MixAmp TR Game', 'Astro MixAmp TR Voice']),
-  usb('046D', 'C539', 'G703 LIGHTSPEED', 'USB Receiver', ['HIDClass', 'Keyboard', 'Mouse', 'USB']),
-  usb('1058', '25E2', 'USB Mass Storage Device', 'My Passport 25E2', ['USB']),
-  usb('1B1C', '0C09', 'Corsair USBXp Driver', 'H115i v2', ['USB']),
-  usb('3842', '2612', 'USB Composite Device', 'Z15 Gaming Keyboard', ['HIDClass', 'Keyboard', 'Mouse', 'USB'])];
+  usb('1462', 'AA01', 'USB Composite Device', 'MYSTIC LIGHT', ['HIDClass', 'USB', 'USBDevice']),
+  usb('1462', 'AA02', 'USB Composite Device', 'USB Audio', ['HIDClass', 'MEDIA', 'USB'], ['Realtek USB Audio']),
+  usb('0BDA', 'AA03', 'Realtek Bluetooth Adapter', '', ['Bluetooth']),
+  usb('0951', 'AA04', 'USB Composite Device', 'QuadCast Microphone', ['HIDClass', 'MEDIA', 'USB'], ['QuadCast']),
+  usb('1038', 'AA05', 'USB Composite Device', '', ['HIDClass', 'MEDIA', 'USB'], ['Nova DAC Game', 'Nova DAC Chat']),
+  usb('1532', 'AA06', 'Viper HYPERSPEED', 'USB Receiver', ['HIDClass', 'Keyboard', 'Mouse', 'USB']),
+  usb('0BC2', 'AA07', 'USB Mass Storage Device', 'Expansion Desk', ['USB']),
+  usb('1E71', 'AA08', 'USB Input Device', 'Kraken X63', ['USB']),
+  usb('3434', 'AA09', 'USB Composite Device', 'K8 Pro Keyboard', ['HIDClass', 'Keyboard', 'Mouse', 'USB'])];
 const RAW = {
-  computer: { ramVisible: 34161074176, name: 'TEST-PC', model: 'System Product Name', maker: 'ASUS', hypervisor: false },
-  cpu: [{ threads: 12, name: 'Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz', cores: 6, mhz: 3700, socket: 'LGA1151', l2: 1536, l3: 12288, vt: false }],
-  memory: [stick, stick, stickB, stickB], memorySlots: 4,
-  gpus: [{ vram: 8589934592, name: 'NVIDIA GeForce RTX 2070', driver: '32.0.15.6094', driverDate: '2026-10-18', maker: '1462' }],
-  nvidia: [{ gen: '3', name: 'NVIDIA GeForce RTX 2070', width: '16', vbios: '90.06.18.40.aa', stockWatts: '185.00', cardGen: '4', watts: '216.00' }],
-  board: { bios: '1802', biosDate: '2020-12-01', model: 'PRIME Z390-A', maker: 'ASUSTeK COMPUTER INC.', firmware: 'UEFI', secureBoot: 1 },
+  computer: { ramVisible: 34200000000, name: 'TEST-PC', model: 'MS-TEST', maker: 'MSI', hypervisor: false },
+  cpu: [{ threads: 6, name: 'Intel(R) Core(TM) i5-9600K CPU @ 3.70GHz', cores: 6, mhz: 3700, socket: 'LGA1151', l2: 1536, l3: 9216, vt: false }],
+  memory: [stick, { ...stick, slot: 'Controller0-ChannelB-DIMM1' }], memorySlots: 2,
+  gpus: [{ vram: 12884901888, name: 'NVIDIA GeForce RTX 3060', driver: '32.0.15.6094', driverDate: '2026-10-18', maker: '1458' }],
+  nvidia: [{ gen: '3', name: 'NVIDIA GeForce RTX 3060', width: '8', vbios: '90.06.18.40.aa', stockWatts: '170.00', cardGen: '4', watts: '187.00' }],
+  board: { bios: 'A.80', biosDate: '2021-06-01', model: 'MAG Z390 TOMAHAWK', maker: 'Micro-Star International Co., Ltd.', firmware: 'UEFI', secureBoot: 1 },
   tpm: ['Trusted Platform Module 2.0'],
-  disks: [{ ...ssd850, id: '3' }, { ...ssd850, id: '4' }, { id: '7', media: 'HDD', name: 'WD My Passport 25E2', bytes: 5000947302400, health: 'Healthy', bus: 'USB' }, { ...ssd970, id: '0' },
-    { id: '2', media: 'Unspecified', name: 'ST640LM001-1AB142', bytes: 640135028736, health: 'Healthy', bus: 'SATA' }, { ...ssd970, id: '1' },
-    { id: '5', media: 'HDD', name: 'ST6000DM003-2CY186', bytes: 6001175126016, health: 'Healthy', bus: 'SATA' },
-    { id: '6', media: 'Unspecified', name: 'ST1000DM010-2EP102', bytes: 1000204886016, health: 'Healthy', bus: 'SATA' }],
-  letters: [letter('4', 'C:', 'OS', 498000000000), letter('3', 'D:', '', 100663296), letter('6', 'E:', 'Media', 1000000000000), letter('2', 'F:', 'System Reserved', 104853504),
-    letter('5', 'G:', 'Games ', 6000000000000), letter('7', 'H:', 'Backup', 5000000000000), letter('3', 'I:', 'SSD ', 499000000000), letter('1', 'J:', 'Data 1', 2000000000000),
-    letter('0', 'K:', 'Data 2', 2000000000000), letter('2', 'L:', 'New Volume', 639000000000)],
-  os: { release: '25H2', revision: '1000', arch: '64-bit', name: 'Microsoft Windows 11 Pro', build: '26200', installed: '2025-03-01', systemDrive: 'C:' },
-  power: 'Ultimate Performance', antivirus: [{ state: 397568, name: 'Windows Defender' }],
-  network: [{ description: 'Intel(R) Ethernet Controller (2) I219-V', name: 'Ethernet', speed: '1 Gbps', up: true, index: 15 },
-    { description: 'Intel(R) Wi-Fi 6 AX200 160MHz', name: 'Wi-Fi', speed: '0 bps', up: false, index: 14 }],
-  ip: [{ dns: ['1.1.1.1', '1.0.0.1'], gateway: ['192.168.1.1'], address: ['192.168.1.20'], index: 15 }],
+  disks: [{ ...nvme, id: '3' }, { ...sata, id: '0' }, { id: '5', media: 'HDD', name: 'Seagate Expansion Desk', bytes: 8001563222016, health: 'Healthy', bus: 'USB' }, { ...sata, id: '1' },
+    { id: '4', media: 'Unspecified', name: 'TOSHIBA HDWD130', bytes: 3000592982016, health: 'Healthy', bus: 'SATA' }, { ...nvme, id: '2' }],
+  letters: [letter('0', 'C:', 'System', 249000000000), letter('1', 'S:', '', 500000000), letter('1', 'D:', 'Work ', 248000000000), letter('3', 'N:', 'Files', 4000000000000),
+    letter('2', 'M:', 'Movies', 4000000000000), letter('4', 'P:', 'Photos', 3000000000000), letter('5', 'U:', 'Copies', 8000000000000)],
+  os: { release: '24H2', revision: '1000', arch: '64-bit', name: 'Microsoft Windows 11 Home', build: '26100', installed: '2024-10-05', systemDrive: 'C:' },
+  power: 'High performance', antivirus: [{ state: 397312, name: 'Windows Defender' }],
+  network: [{ description: 'Realtek Gaming 2.5GbE Family Controller', name: 'Ethernet', speed: '2.5 Gbps', up: true, index: 7 },
+    { description: 'Realtek(R) 8852BE Wireless Adapter', name: 'Wi-Fi', speed: '0 bps', up: false, index: 9 }],
+  ip: [{ dns: ['9.9.9.9'], gateway: ['192.168.1.1'], address: ['192.168.1.20'], index: 7 }],
   printers: PRINTERS,
-  devices: DEVICES, bluetooth: [], bluetoothAdapters: ['Intel(R) Wireless Bluetooth(R)'],
-  audio: [{ name: 'NVIDIA High Definition Audio', id: 'HDAUDIO\\FUNC_01&VEN_10DE&DEV_0084&SUBSYS_14620001&REV_1001\\5&ABCDEF&0&0001' }],
+  devices: DEVICES, bluetooth: [], bluetoothAdapters: ['Realtek Bluetooth Adapter'],
+  audio: [{ name: 'NVIDIA High Definition Audio', id: 'HDAUDIO\\FUNC_01&VEN_10DE&DEV_0000' }],
   displays: [
-    { vendor: 'ACR', name: 'Acer R240HY', hz: 60, width: 1920, maxHz: 60, height: 1080, primary: false, year: 2015, cmWide: 60, cmHigh: 34, link: 4 },
-    { vendor: 'ACR', name: 'KG241Q', hz: 60, width: 1920, maxHz: 60, height: 1080, primary: false, year: 2016, cmWide: 60, cmHigh: 34, link: 4 },
-    { vendor: 'ACR', name: 'X34 GS', hz: 144, width: 3440, maxHz: 144, height: 1440, primary: true, year: 2019, cmWide: 80, cmHigh: 33, link: 10 }],
+    { vendor: 'GSM', name: '24MP59G', hz: 75, width: 1920, maxHz: 75, height: 1080, primary: false, year: 2018, cmWide: 53, cmHigh: 30, link: 5 },
+    { vendor: 'DEL', name: 'Dell S2721DGF', hz: 165, width: 2560, maxHz: 165, height: 1440, primary: true, year: 2021, cmWide: 59, cmHigh: 34, link: 10 }],
   errors: []
 };
 const byId = cards => Object.fromEntries(cards.map(c => [c.id, c]));
 const rows = card => card.items.map(i => [i.text, i.meta]);
 
-test('a real reading becomes plain-words spec cards', () => {
+test('a full reading becomes plain-words spec cards', () => {
   const { computer, cards } = summarize(RAW);
   const c = byId(cards);
   assert.equal(computer, 'TEST-PC');
   assert.deepEqual(cards.map(x => x.id), ['cpu', 'gpu', 'memory', 'board', 'storage', 'displays', 'mouse', 'keyboard', 'audio', 'cooling', 'network', 'windows']);
-  assert.deepEqual([c.cpu.value, c.cpu.details], ['Intel Core i7-8700K', ['8th gen Intel Core · unlocked for overclocking', '6 cores · 12 threads', '3.7 GHz base clock',
-    'LGA1151 socket · 1.5 MB L2 · 12 MB L3 cache', 'Virtualization (VT-x) off in the BIOS']]);
-  assert.deepEqual([c.gpu.value, c.gpu.details], ['NVIDIA GeForce RTX 2070', ['Made by MSI', '8 GB video memory', 'Driver 560.94 (Oct 2026)',
-    'PCIe 3.0 x16 · the card supports 4.0', 'Power limit 216 W (stock 185 W)', 'Card BIOS 90.06.18.40.AA']]);
-  assert.deepEqual([c.memory.value, c.memory.details], ['32 GB DDR4', ['4 × 8 GB G.Skill', 'Model F4-3600C16-8GTZN', 'Dual channel · 4 of 4 slots used', 'Running at 3200 MT/s · 1.2 V']]);
-  assert.match(c.memory.note.text, /Rated 3600 MT\/s/);
+  assert.deepEqual([c.cpu.value, c.cpu.details], ['Intel Core i5-9600K', ['9th gen Intel Core · unlocked for overclocking', '6 cores · 6 threads', '3.7 GHz base clock',
+    'LGA1151 socket · 1.5 MB L2 · 9 MB L3 cache', 'Virtualization (VT-x) off in the BIOS']]);
+  assert.deepEqual([c.gpu.value, c.gpu.details], ['NVIDIA GeForce RTX 3060', ['Made by Gigabyte', '12 GB video memory', 'Driver 560.94 (Oct 2026)',
+    'PCIe 3.0 x8 · the card supports 4.0', 'Power limit 187 W (stock 170 W)', 'Card BIOS 90.06.18.40.AA']]);
+  assert.deepEqual([c.memory.value, c.memory.details], ['32 GB DDR4', ['2 × 16 GB G.Skill', 'Model F4-3200C14-16GVK', 'Dual channel · 2 of 2 slots used', 'Running at 2666 MT/s · 1.35 V']]);
+  assert.match(c.memory.note.text, /Rated 3200 MT\/s/);
   assert.equal(c.memory.note.warn, true);
-  assert.deepEqual([c.board.value, c.board.details], ['PRIME Z390-A', ['ASUS · Z390 chipset', 'BIOS 1802 (Dec 2020)', 'UEFI · Secure Boot on · TPM 2.0']]);
-  assert.equal(c.storage.value, '17.6 TB in 8 drives');
-  assert.deepEqual(c.storage.details, ['4 SSD, 3 hard drives, 1 USB']);
-  // Each drive with its letters; the small boot partitions (D:, F:) are left out.
+  assert.deepEqual([c.board.value, c.board.details], ['MAG Z390 TOMAHAWK', ['MSI · Z390 chipset', 'BIOS A.80 (Jun 2021)', 'UEFI · Secure Boot on · TPM 2.0']]);
+  assert.equal(c.storage.value, '19.5 TB in 6 drives');
+  assert.deepEqual(c.storage.details, ['4 SSD, 1 hard drive, 1 USB']);
+  // Each drive with its letters; the small boot partition (S:) is left out.
   assert.deepEqual(rows(c.storage), [
-    ['Samsung SSD 980 PRO 2TB', ['NVMe SSD · 2 TB', 'J: Data 1']],
-    ['Samsung SSD 980 PRO 2TB', ['NVMe SSD · 2 TB', 'K: Data 2']],
-    ['Samsung SSD 860 EVO 500GB', ['SATA SSD · 500 GB', 'C: OS (Windows)']],
-    ['Samsung SSD 860 EVO 500GB', ['SATA SSD · 500 GB', 'I: SSD']],
-    ['ST6000DM003-2CY186', ['Hard drive · 6 TB', 'G: Games']],
-    ['ST1000DM010-2EP102', ['Hard drive · 1 TB', 'E: Media']],
-    ['ST640LM001-1AB142', ['Hard drive · 640 GB', 'L: New Volume']],
-    ['WD My Passport 25E2', ['USB drive · 5 TB', 'H: Backup']]]);
-  assert.equal(c.displays.value, '3 displays');
+    ['Crucial P3 Plus 4TB', ['NVMe SSD · 4 TB', 'M: Movies']],
+    ['Crucial P3 Plus 4TB', ['NVMe SSD · 4 TB', 'N: Files']],
+    ['Crucial MX500 250GB', ['SATA SSD · 250 GB', 'C: System (Windows)']],
+    ['Crucial MX500 250GB', ['SATA SSD · 250 GB', 'D: Work']],
+    ['TOSHIBA HDWD130', ['Hard drive · 3 TB', 'P: Photos']],
+    ['Seagate Expansion Desk', ['USB drive · 8 TB', 'U: Copies']]]);
+  assert.equal(c.displays.value, '2 displays');
   assert.deepEqual(c.displays.items.map(i => [i.text, i.meta, Boolean(i.warn)]), [
-    ['Acer X34 GS', ['3440 × 1440 · 144 Hz · main', '34-inch · DisplayPort · made 2019'], false],
-    ['Acer R240HY', ['1920 × 1080 · 60 Hz', '27-inch · DVI · made 2015'], false],
-    ['Acer KG241Q', ['1920 × 1080 · 60 Hz', '27-inch · DVI · made 2016'], false]]);
-  assert.deepEqual([c.mouse.value, c.mouse.details, c.mouse.items], ['Logitech G703 LIGHTSPEED', ['Wireless · USB receiver'], undefined]);
-  assert.deepEqual([c.keyboard.value, c.keyboard.details], ['EVGA Z15 Gaming Keyboard', ['Wired · USB']]);
+    ['Dell S2721DGF', ['2560 × 1440 · 165 Hz · main', '27-inch · DisplayPort · made 2021'], false],
+    ['LG 24MP59G', ['1920 × 1080 · 75 Hz', '24-inch · HDMI · made 2018'], false]]);
+  assert.deepEqual([c.mouse.value, c.mouse.details, c.mouse.items], ['Razer Viper HYPERSPEED', ['Wireless · USB receiver'], undefined]);
+  assert.deepEqual([c.keyboard.value, c.keyboard.details], ['Keychron K8 Pro Keyboard', ['Wired · USB']]);
   assert.equal(c.audio.value, '4 audio devices');
   assert.deepEqual(rows(c.audio), [
-    ['Blue Snowball Microphone', 'Microphone · USB'],
-    ['Astro MixAmp TR', 'Headset amp · USB'],
-    ['Realtek USB2.0 Audio', 'Motherboard sound · built in'],
+    ['HyperX QuadCast Microphone', 'Microphone · USB'],
+    ['SteelSeries Nova DAC', 'Headset amp · USB'],
+    ['Realtek USB Audio', 'Motherboard sound · built in'],
     ['NVIDIA High Definition Audio', 'Graphics card sound · HDMI or DisplayPort']]);
-  assert.deepEqual([c.cooling.value, c.cooling.details, rows(c.cooling)], ['Corsair H115i v2', ['CPU liquid cooler'], [['ASUS AURA LED Controller', 'RGB lighting · built into the motherboard']]]);
-  assert.deepEqual([c.network.value, c.network.details], ['Ethernet · 1 Gbps', ['Local IP 192.168.1.20 · router 192.168.1.1', 'DNS 1.1.1.1 (Cloudflare)']]);
+  assert.deepEqual([c.cooling.value, c.cooling.details, rows(c.cooling)], ['NZXT Kraken X63', ['CPU liquid cooler'], [['MSI MYSTIC LIGHT', 'RGB lighting · built into the motherboard']]]);
+  assert.deepEqual([c.network.value, c.network.details], ['Ethernet · 2.5 Gbps', ['Local IP 192.168.1.20 · router 192.168.1.1', 'DNS 9.9.9.9 (Quad9)']]);
   assert.deepEqual(rows(c.network), [
-    ['Intel Ethernet Controller (2) I219-V', 'Ethernet · 1 Gbps'],
-    ['Intel Wi-Fi 6 AX200 160MHz', 'Wi-Fi · not connected'],
-    ['Intel Wireless Bluetooth', 'Bluetooth']]);
-  assert.deepEqual([c.windows.value, c.windows.details], ['Windows 11 Pro', ['Version 25H2 · build 26200.1000', '64-bit · installed Mar 2025', 'PC name TEST-PC',
-    'Ultimate Performance power plan', 'Antivirus: Windows Defender (on)']]);
+    ['Realtek Gaming 2.5GbE Family Controller', 'Ethernet · 2.5 Gbps'],
+    ['Realtek 8852BE Wireless Adapter', 'Wi-Fi · not connected'],
+    ['Realtek Bluetooth Adapter', 'Bluetooth']]);
+  assert.deepEqual([c.windows.value, c.windows.details], ['Windows 11 Home', ['Version 24H2 · build 26100.1000', '64-bit · installed Oct 2024', 'PC name TEST-PC',
+    'High performance power plan', 'Antivirus: Windows Defender (on)']]);
   assert.equal(c.windows.note, undefined);
   assert.equal(c.other, undefined, 'hubs, the USB drive, the Bluetooth adapter and software printers are shown elsewhere or not at all');
 });
@@ -143,11 +134,11 @@ test('extra details from other PCs: AMD, older drivers, router DNS, antivirus of
   const c = byId(summarize(raw).cards);
   assert.deepEqual(c.cpu.details, ['AMD Ryzen 5000 series · 3D V-Cache', '8 cores · 16 threads', '3.4 GHz base clock', 'AM4 socket · 4 MB L2 · 96 MB L3 cache', 'Virtualization (AMD-V) on'],
     'with Windows\' hypervisor running, virtualization is on even though the processor says off');
-  assert.deepEqual(c.gpu.details.slice(3), ['PCIe 3.0 x16', 'Power limit 320 W']);
+  assert.deepEqual(c.gpu.details.slice(3), ['PCIe 3.0 x8', 'Power limit 320 W']);
   assert.deepEqual(c.board.details.at(-1), 'Legacy BIOS mode');
-  assert.equal(c.memory.details.at(-1), 'Running at 3200 MT/s');
+  assert.equal(c.memory.details.at(-1), 'Running at 2666 MT/s');
   assert.deepEqual(c.network.details, ['Local IP 192.168.1.20 · router 192.168.1.1', 'DNS from the router']);
-  assert.deepEqual(c.windows.details, ['Version 25H2 · build 26200.1000', '64-bit', 'PC name TEST-PC']);
+  assert.deepEqual(c.windows.details, ['Version 24H2 · build 26100.1000', '64-bit', 'PC name TEST-PC']);
   assert.deepEqual(c.windows.note, { warn: true, text: 'Windows reports Windows Defender as turned off.' });
   assert.deepEqual(['Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz', 'Intel(R) Core(TM) i5-1135G7 @ 2.40GHz', 'Intel(R) Core(TM) i5-12400F', 'Intel(R) Core(TM) i9-14900KF',
     'Intel(R) Core(TM) Ultra 9 285K', 'AMD Ryzen 5 5600G with Radeon Graphics', 'AMD Ryzen Threadripper 3970X 32-Core Processor', 'Intel(R) Core(TM) i3-2100 CPU @ 3.10GHz',
@@ -164,7 +155,7 @@ test('devices: several mice, Bluetooth, controllers and names that say nothing',
     usb('ABCD', '1234', 'USB Composite Device', 'USB Receiver', ['HIDClass', 'Mouse', 'USB'])],
   bluetooth: ['WH-1000XM4', 'MX Keys', 'Pixel 8'], audio: [] };
   const c = byId(summarize(raw).cards);
-  assert.deepEqual([c.mouse.value, c.mouse.details], ['Logitech G703 LIGHTSPEED', ['Wireless · USB receiver']]);
+  assert.deepEqual([c.mouse.value, c.mouse.details], ['Razer Viper HYPERSPEED', ['Wireless · USB receiver']]);
   assert.deepEqual(rows(c.mouse), [['Razer DeathAdder V2', 'Wired · USB'], ['USB mouse', 'Wireless · USB receiver']]);
   assert.deepEqual(rows(c.keyboard), [['MX Keys', 'Bluetooth']]);
   assert.deepEqual(rows(c.audio).find(([text]) => text === 'WH-1000XM4'), ['WH-1000XM4', 'Headphones · Bluetooth']);
@@ -174,13 +165,13 @@ test('devices: several mice, Bluetooth, controllers and names that say nothing',
 });
 
 test('warnings: a display below its best refresh rate and an unhealthy drive', () => {
-  const raw = { ...RAW, displays: [{ ...RAW.displays[2], hz: 60 }], disks: [{ ...ssd970, id: '9', health: 'Warning' }], memory: [{ ...stick, configured: 3600 }] };
+  const raw = { ...RAW, displays: [{ ...RAW.displays[1], hz: 60 }], disks: [{ ...nvme, id: '9', health: 'Warning' }], memory: [{ ...stick, configured: 3200 }] };
   const c = byId(summarize(raw).cards);
-  assert.deepEqual(c.displays.items, [{ text: 'Acer X34 GS', meta: ['3440 × 1440 · 60 Hz · main · can run at 144 Hz', '34-inch · DisplayPort · made 2019'], warn: true }]);
-  assert.equal(c.displays.value, 'Acer X34 GS');
-  assert.deepEqual(c.storage.items, [{ text: 'Samsung SSD 980 PRO 2TB', meta: ['NVMe SSD · 2 TB · Windows reports: Warning', 'No drive letter'], warn: true }]);
+  assert.deepEqual(c.displays.items, [{ text: 'Dell S2721DGF', meta: ['2560 × 1440 · 60 Hz · main · can run at 165 Hz', '27-inch · DisplayPort · made 2021'], warn: true }]);
+  assert.equal(c.displays.value, 'Dell S2721DGF');
+  assert.deepEqual(c.storage.items, [{ text: 'Crucial P3 Plus 4TB', meta: ['NVMe SSD · 4 TB · Windows reports: Warning', 'No drive letter'], warn: true }]);
   assert.equal(c.memory.note, undefined, 'memory already at its rated speed has no note');
-  assert.deepEqual(c.memory.details.slice(0, 3), ['8 GB G.Skill stick', 'Model F4-3600C16-8GTZN', 'Single channel · 1 of 4 slots used']);
+  assert.deepEqual(c.memory.details.slice(0, 3), ['16 GB G.Skill stick', 'Model F4-3200C14-16GVK', 'Single channel · 1 of 2 slots used']);
 });
 
 test('missing parts show as not available instead of breaking the section', () => {
@@ -190,15 +181,15 @@ test('missing parts show as not available instead of breaking the section', () =
 });
 
 test('a reading from before devices were read still shows, and only connected adapters count as up', () => {
-  const old = { ...RAW, network: [{ description: 'Intel(R) Ethernet Controller (2) I219-V', name: 'Ethernet', speed: '1 Gbps' }],
+  const old = { ...RAW, network: [{ description: 'Realtek Gaming 2.5GbE Family Controller', name: 'Ethernet', speed: '2.5 Gbps' }],
     disks: RAW.disks.map(({ id, ...d }) => d), cpu: RAW.cpu.map(({ l2, vt, ...c }) => c) };
   for (const key of ['devices', 'bluetooth', 'bluetoothAdapters', 'audio', 'letters', 'ip', 'nvidia', 'tpm', 'printers', 'antivirus', 'power']) delete old[key];
   const c = byId(summarize(old).cards);
   assert.equal(c.mouse.value, 'Not available');
-  assert.deepEqual([c.network.value, c.network.details, rows(c.network)], ['Ethernet · 1 Gbps', [], [['Intel Ethernet Controller (2) I219-V', 'Ethernet · 1 Gbps']]]);
-  assert.deepEqual(c.cpu.details, ['8th gen Intel Core · unlocked for overclocking', '6 cores · 12 threads', '3.7 GHz base clock', 'LGA1151 socket · 12 MB L3 cache']);
+  assert.deepEqual([c.network.value, c.network.details, rows(c.network)], ['Ethernet · 2.5 Gbps', [], [['Realtek Gaming 2.5GbE Family Controller', 'Ethernet · 2.5 Gbps']]]);
+  assert.deepEqual(c.cpu.details, ['9th gen Intel Core · unlocked for overclocking', '6 cores · 6 threads', '3.7 GHz base clock', 'LGA1151 socket · 9 MB L3 cache']);
   // Without drive letters, identical drives are grouped as before.
-  assert.deepEqual(rows(c.storage).slice(0, 2), [['2 × Samsung SSD 980 PRO 2TB', 'NVMe SSD · 2 TB each'], ['2 × Samsung SSD 860 EVO 500GB', 'SATA SSD · 500 GB each']]);
+  assert.deepEqual(rows(c.storage).slice(0, 2), [['2 × Crucial P3 Plus 4TB', 'NVMe SSD · 4 TB each'], ['2 × Crucial MX500 250GB', 'SATA SSD · 250 GB each']]);
   assert.equal(c.gpu.details.length, 3);
 });
 
